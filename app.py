@@ -34,6 +34,21 @@ def allowed_file(filename):
 
 # ==================== PASSWORD VALIDATION ====================
 
+def validate_password_strict(password):
+    """Return (is_valid, error_message) for signup and API registration."""
+    if not password:
+        return False, 'Password is required.'
+    if len(password) < 8:
+        return False, 'Password must be at least 8 characters.'
+    if not re.search(r'[A-Z]', password):
+        return False, 'Password must contain at least one uppercase letter (A-Z).'
+    if not re.search(r'[a-z]', password):
+        return False, 'Password must contain at least one lowercase letter (a-z).'
+    if not re.search(r'\d', password):
+        return False, 'Password must contain at least one digit (0-9).'
+    if not re.search(r'[!@#$%^&*()_+\-=\[\]{};:\'",.<>?/\\|`~]', password):
+        return False, 'Password must contain at least one special character (!@#$%^&*).'
+    return True, ''
 
 # ==================== IMAGE ROUTES ====================
 
